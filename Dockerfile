@@ -1,0 +1,8 @@
+# docker build -t juliendehos/miso-builder:latest .
+# docker push juliendehos/miso-builder:latest
+
+FROM nixos/nix
+WORKDIR /root/miso-builder
+ADD . /root/miso-builder
+RUN nix develop .#wasm --experimental-features 'nix-command flakes' --command bash -c "make"
+
